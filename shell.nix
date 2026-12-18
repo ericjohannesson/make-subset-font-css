@@ -3,7 +3,7 @@
 
 let
 
-  iosevka =
+  iosevka-custom =
     if
       builtins.hasAttr "iosevka-custom" inputs
     then
@@ -23,7 +23,7 @@ let
 
   dev_packages = [
     pkgs.julia-mono
-    iosevka
+    iosevka-custom
   ];
 
 in
@@ -32,7 +32,7 @@ pkgs.mkShell {
   shellHook = ''
     cd tests/input
     ln -s ${pkgs.julia-mono}/share/fonts/truetype JuliaMono
-    ln -s ${iosevka}/share/fonts/truetype Iosevka
+    ln -s ${iosevka-custom}/share/fonts/truetype Iosevka
     cd -
     export PS1="(dev-shell) $PS1"
   '';
