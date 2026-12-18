@@ -26,7 +26,7 @@ README.md: src/make-subset-font-css.sh
 	bash src/make-subset-font-css.sh --help >> README.md
 	echo '```' >> README.md
 
-install: test
+install: bin
 	mkdir -p ~/bin
 	cp bin/make-subset-font-css ~/bin/
 
