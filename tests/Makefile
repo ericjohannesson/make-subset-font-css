@@ -8,7 +8,7 @@ MAKEFLAGS += --no-builtin-rules
 .PHONY: clean default dryrun juliamono iosevka none
 
 
-default: dryrun juliamono iosevka none
+default: dryrun juliamono iosevka none output/iosevka-subset.css
 
 none: output/none.html expected_output/none.html
 	diff expected_output/none.html expected_output/none.html
@@ -46,6 +46,12 @@ output/iosevka.html: ../src input/iosevka.html input/Iosevka
 	bash ../../src/make-subset-font-css.sh iosevka.html iosevka.html > ../output/iosevka.html
 	cd -
 
+input/iosevka.css:
+	show-iosevka-custom-css > input/iosevka.css
+
+
+output/iosevka-subset.css: input/external-iosevka-subset.html input/iosevka.css
+	bash ../src/make-subset-font-css.sh input/external-iosevka-subset.html input/iosevka.css > output/iosevka-subset.css
 
 clean:
 	git clean -fdX
