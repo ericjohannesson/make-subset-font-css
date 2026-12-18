@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797599093,
-        "narHash": "sha256-emFzo6wRBVk+0tcVn063HEXgsVYNrW5CFikhGwKA6Bk=",
+        "lastModified": 1797604381,
+        "narHash": "sha256-F8CGqw2N9YQ8c0TKaR/utFHLJ4GYd3AwSNfie045z68=",
         "owner": "ericjohannesson",
         "repo": "iosevka-custom-fixed-sans-extended",
-        "rev": "d05ff8ccc143e44c51c24922eafa6dfd5d3ff2a3",
+        "rev": "8fae443c795a30c6202e98d80cb9cc8a0ce050e2",
         "type": "github"
       },
       "original": {
