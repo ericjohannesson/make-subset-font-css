@@ -12,7 +12,7 @@ pkgs.stdenv.mkDerivation {
     make bin
   '';
   installPhase = ''
-    mkdir -p $out/bin
-    cp bin/* $out/bin/
+    mkdir -p $out
+    cp -r bin $out/
   '';
 }
