@@ -47,7 +47,7 @@ output/iosevka.html: ../src input/iosevka.html input/Iosevka
 	@cd -
 
 input/iosevka.css:
-	@show-iosevka-custom-css > input/iosevka.css
+	@iosevka-custom-css > input/iosevka.css
 
 
 output/iosevka-subset.css: input/external-iosevka-subset.html input/iosevka.css
