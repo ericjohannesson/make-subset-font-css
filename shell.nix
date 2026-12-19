@@ -11,7 +11,7 @@ let
     else
       pkgs.callPackage (pkgs.fetchgit {
         url = "https://github.com/ericjohannesson/iosevka-custom-fixed-sans-extended";
-        hash = "sha256-AiGMsa54Y2zZcsE35ofrnL1ehv/5T6AbYs/+JEKSH30=";
+        hash = "sha256-hIUCfN3+CqDHA90wJVRcQx3S12cHaE1Nd6KbhabcdYU=";
       }) { }
     ;
 
