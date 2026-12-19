@@ -11,7 +11,7 @@ MAKEFLAGS += --no-builtin-rules
 default: dryrun juliamono iosevka none output/iosevka-subset.css
 
 none: output/none.html expected_output/none.html
-	diff --brief expected_output/none.html expected_output/none.html
+	diff --brief expected_output/none.html output/none.html
 
 dryrun: output/dryrun.html expected_output/dryrun.html
 	diff --brief expected_output/dryrun.html output/dryrun.html
@@ -23,37 +23,37 @@ iosevka: output/iosevka.html expected_output/iosevka.html
 	diff --brief expected_output/iosevka.html output/iosevka.html
 
 output/none.html: ../src input/none.html
-	mkdir -p output
-	cd input
-	bash ../../src/make-subset-font-css.sh none.html none.html > ../output/none.html
-	cd -
+	@mkdir -p output
+	@cd input
+	@bash ../../src/make-subset-font-css.sh none.html none.html > ../output/none.html
+	@cd -
 
 output/dryrun.html: ../src input/juliamono.html
-	mkdir -p output
-	cd input
-	bash ../../src/make-subset-font-css.sh juliamono.html juliamono.html --dry-run > ../output/dryrun.html
-	cd -
+	@mkdir -p output
+	@cd input
+	@bash ../../src/make-subset-font-css.sh juliamono.html juliamono.html --dry-run > ../output/dryrun.html
+	@cd -
 
 output/juliamono.html: ../src input/juliamono.html input/JuliaMono
-	mkdir -p output
-	cd input
-	bash ../../src/make-subset-font-css.sh juliamono.html juliamono.html > ../output/juliamono.html
-	cd -
+	@mkdir -p output
+	@cd input
+	@bash ../../src/make-subset-font-css.sh juliamono.html juliamono.html > ../output/juliamono.html
+	@cd -
 
 output/iosevka.html: ../src input/iosevka.html input/Iosevka
-	mkdir -p output
-	cd input
-	bash ../../src/make-subset-font-css.sh iosevka.html iosevka.html > ../output/iosevka.html
-	cd -
+	@mkdir -p output
+	@cd input
+	@bash ../../src/make-subset-font-css.sh iosevka.html iosevka.html > ../output/iosevka.html
+	@cd -
 
 input/iosevka.css:
-	show-iosevka-custom-css > input/iosevka.css
+	@show-iosevka-custom-css > input/iosevka.css
 
 
 output/iosevka-subset.css: input/external-iosevka-subset.html input/iosevka.css
-	bash ../src/make-subset-font-css.sh input/external-iosevka-subset.html input/iosevka.css > output/iosevka-subset.css
+	@bash ../src/make-subset-font-css.sh input/external-iosevka-subset.html input/iosevka.css > output/iosevka-subset.css
 
 clean:
-	git clean -fdX
+	@git clean -fdX
 
 
