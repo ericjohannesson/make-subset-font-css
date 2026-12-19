@@ -11,16 +11,16 @@ MAKEFLAGS += --no-builtin-rules
 default: dryrun juliamono iosevka none output/iosevka-subset.css
 
 none: output/none.html expected_output/none.html
-	diff expected_output/none.html expected_output/none.html
+	diff --brief expected_output/none.html expected_output/none.html
 
 dryrun: output/dryrun.html expected_output/dryrun.html
-	diff expected_output/dryrun.html output/dryrun.html
+	diff --brief expected_output/dryrun.html output/dryrun.html
 
 juliamono: output/juliamono.html expected_output/juliamono.html
-	diff expected_output/juliamono.html output/juliamono.html
+	diff --brief expected_output/juliamono.html output/juliamono.html
 
 iosevka: output/iosevka.html expected_output/iosevka.html
-	diff expected_output/iosevka.html output/iosevka.html
+	diff --brief expected_output/iosevka.html output/iosevka.html
 
 output/none.html: ../src input/none.html
 	mkdir -p output
