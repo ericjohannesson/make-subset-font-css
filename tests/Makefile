@@ -5,10 +5,13 @@ SHELL := bash
 MAKEFLAGS += --warn-undefined-variables
 MAKEFLAGS += --no-builtin-rules
 
-.PHONY: clean default dryrun juliamono iosevka none
+.PHONY: clean default dryrun juliamono iosevka none css
 
 
-default: dryrun juliamono iosevka none output/iosevka-subset.css
+default: dryrun juliamono iosevka none css
+
+css: output/iosevka-subset.css
+	diff --brief expected_output/iosevka-subset.css output/iosevka-subset.css
 
 none: output/none.html expected_output/none.html
 	diff --brief expected_output/none.html output/none.html
