@@ -9,13 +9,34 @@
     };
   };
 
-  outputs = inputs: {
+  outputs = inputs: 
+
+  let mypkgs =
+    builtins.mapAttrs (system: pkgs: {
+        coreutils = pkgs.coreutils;
+        gnused = pkgs.gnused;
+        fonttools = pkgs.python314Packages.fonttools;
+        iosevka-custom = inputs.iosevka-custom.packages.${system}.default;
+        make-subset-font-css = pkgs.callPackage ./default.nix { };
+    }) inputs.nixpkgs.legacyPackages;
+  in
+
+
+  {
     packages = builtins.mapAttrs (system: pkgs: {
-      default = pkgs.callPackage ./default.nix { };
+      default = pkgs.symlinkJoin {
+        name = "make-subset-font-css";
+        paths = with mypkgs.${system}; [
+          coreutils
+          gnused
+          fonttools
+          make-subset-font-css
+        ];
+      };
     }) inputs.nixpkgs.legacyPackages;
 
     devShells = builtins.mapAttrs (system: pkgs: {
-      default = pkgs.callPackage ./shell.nix { inherit inputs; };
+      default = pkgs.callPackage ./shell.nix { mypkgs = mypkgs.${system}; };
     }) inputs.nixpkgs.legacyPackages;
 
   };

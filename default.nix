@@ -1,12 +1,7 @@
 { pkgs ? import <nixpkgs> { }, ... }:
 pkgs.stdenv.mkDerivation {
   pname = "make-subset-font-css";
-  version = "1";
-  buildInputs = with pkgs; [
-    python314Packages.fonttools
-    coreutils
-    gnused
-  ];
+  version = "0";
   src = ./.;
   buildPhase = ''
     make bin
